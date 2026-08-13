@@ -1,0 +1,9 @@
+# Pre-registration integrity.
+#
+# tasks/specgap_tasks_v1.json is hash-pinned:
+#   sha256:2b0378b438b72f43ecdf7761a9975c6d845f6cd5e5284e86c3f21a5cbe8ae2f1
+#
+# Git must never normalize its bytes. A line-ending rewrite on checkout under
+# a contributor's core.autocrlf setting would silently break the published
+# hash and invalidate the pre-registration. -text disables all conversion.
+tasks/specgap_tasks_v1.json -text

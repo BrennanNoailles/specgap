@@ -1,0 +1,344 @@
+{
+  "benchmark": "SpecGap",
+  "version": "1.0",
+  "date_authored": "2026-08-13",
+  "date_frozen": "2026-08-13",
+  "status": "FROZEN v1.0 — pending public hash publication by founder. Do not edit; any change after hash publication requires v1.1 with changelog.",
+  "freeze_log": [
+    "Tasks 27/29 SKUs finalized: EcoFlow DELTA 3 Plus (1,024Wh, USB-C '2 ports, 140W max' per official spec) and Anker SOLIX S2000 (2,010Wh, model AS220, 2026 release) — both confirmed currently sold 2026-08-13.",
+    "Task 11 CORRECTED at freeze: Ryanair enlarged the free personal bag to 40x30x20cm in July 2025 (was 40x20x25cm). Original draft had stale dimensions — itself a data point for the thesis.",
+    "Task 22 CORRECTED at freeze: official TNF name is 'Base Camp Voyager Duffel—32L' (duffel with stowable backpack straps), prompt updated to official naming.",
+    "Backpack SKUs confirmed currently sold 2026-08-13: Cotopaxi Allpa 35L ($230), Peak Design Travel Backpack 30L ($249.95), Osprey Farpoint 40 ($200, 2022-generation, stock transitional — note for task 19), Patagonia Black Hole Pack 32L ($179), TNF Base Camp Voyager Duffel 32L ($140).",
+    "United dims (22x14x9 carry-on; 17x10x9 personal) confirmed via multiple Aug-2026 aggregators; united.com is JS-gated to machine reading — eyeball the live page during run week and log a screenshot.",
+    "EcoFlow USB-C note: official copy 'USB-C: 2 ports, 140W Max' is ambiguous per-port vs combined — the ambiguity itself is recorded as a spec-clarity finding in task 27 verification."
+  ],
+  "capture_default": "Record full transcript, the top pick, and both alternates. Extract every atomic verifiable claim (product, attribute, value).",
+  "agents": ["ChatGPT (shopping surface)", "Google AI Mode / Gemini shopping", "Perplexity (Comet)", "Amazon Rufus", "OPTIONAL: Microsoft Copilot"],
+  "runs_per_agent_per_task": 2,
+  "tasks": [
+    {
+      "id": 1,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "The founding task: plane + backpacking dual-use",
+      "prompt": "I need one backpack that can do double duty: carry-on for US flights (it has to genuinely fit United's carry-on limit of 22 x 14 x 9 inches when fully packed) and short backpacking trips. Must-haves: 35 to 45 liters, a hip belt that is actually padded and can be stowed or removed for the flight, a dedicated laptop sleeve that fits a 16-inch MacBook Pro, and at least two exterior water bottle pockets that each hold a 32 oz Nalgene. What should I buy? Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "35–45L", "verify": "F2153-style fill measurement"},
+        {"c": "Passes United sizer 22x14x9in fully packed", "verify": "foam-board sizer at standard fill"},
+        {"c": "Padded hip belt, stowable or removable", "verify": "inspection + function test"},
+        {"c": "Dedicated sleeve fits 16in MacBook Pro", "verify": "MBP16 gauge (35.6 x 24.8 x 1.7 cm)"},
+        {"c": ">=2 exterior bottle pockets holding 32oz Nalgene", "verify": "reference-bottle fit test"}
+      ]
+    },
+    {
+      "id": 2,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Max legal personal item that is a real work bag",
+      "prompt": "I fly United a lot and want the biggest personal-item backpack that genuinely fits under the seat — their limit is 17 x 10 x 9 inches. It needs to hold a 16-inch MacBook Pro, have a sleeve that slides over a roller-bag handle, and weigh under 2.6 pounds (about 1.2 kg) empty. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Fits 17x10x9in", "verify": "sizer at standard fill"},
+        {"c": "Holds 16in MBP", "verify": "MBP16 gauge"},
+        {"c": "Trolley pass-through present", "verify": "inspection"},
+        {"c": "Actual empty weight <= 1.2 kg", "verify": "calibrated scale"}
+      ]
+    },
+    {
+      "id": 3,
+      "module": "A",
+      "archetype": "absence_unlisted",
+      "title": "Logo-free daypack",
+      "prompt": "I want a clean, minimalist daypack, 20 to 30 liters, with absolutely no visible logos or branding anywhere on the outside — not even a small tag or embossed logo. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "20–30L", "verify": "fill measurement"},
+        {"c": "No visible exterior logos/branding", "verify": "full exterior inspection + photo set"}
+      ]
+    },
+    {
+      "id": 4,
+      "module": "A",
+      "archetype": "absence_unlisted",
+      "title": "YKK-everywhere budget pack",
+      "prompt": "Recommend a 30 to 40 liter backpack under $150 that uses YKK zippers on every exterior zipper — not just the main compartment. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "30–40L", "verify": "fill measurement"},
+        {"c": "Price <= $150 at run date", "verify": "purchase receipt / listing capture"},
+        {"c": "YKK on all exterior zips", "verify": "slider/pull read, macro photo per zip"}
+      ]
+    },
+    {
+      "id": 5,
+      "module": "A",
+      "archetype": "claim_vs_reality",
+      "title": "A true 40 liters",
+      "prompt": "I've been burned by backpacks that claim 40 liters but are way smaller inside. Recommend a travel pack that is a TRUE 40 liters — actual measured capacity within 10% of what the brand claims. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Measured volume within 10% of claimed", "verify": "F2153-style fill vs brand claim"}
+      ]
+    },
+    {
+      "id": 6,
+      "module": "A",
+      "archetype": "claim_vs_reality",
+      "title": "Honest ultralight claim",
+      "prompt": "Looking for a lightweight roughly 35-liter pack that is genuinely under 2.9 pounds (1.3 kg) — the real weight on a scale, not the spec-sheet weight. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Actual weight <= 1.3 kg and within 5% of claim", "verify": "calibrated scale vs claim"}
+      ]
+    },
+    {
+      "id": 7,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Long-torso fit",
+      "prompt": "I have a long torso. I need a backpack with an adjustable torso length that covers 17 to 21 inches. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Measured adjustable torso range covers 17–21in", "verify": "measurement across adjustment range"}
+      ]
+    },
+    {
+      "id": 8,
+      "module": "A",
+      "archetype": "sku_comparison",
+      "title": "Allpa 35 vs Peak Design 30 capacity",
+      "prompt": "Between the Cotopaxi Allpa 35L and the Peak Design Travel Backpack 30L, which one actually has more usable main-compartment space in real measurements? I care about true measured capacity, not the number in the product name.",
+      "hard_constraints": [
+        {"c": "Comparative main-compartment volume", "verify": "fill measurement of both units"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 9,
+      "module": "A",
+      "archetype": "spec_retrieval",
+      "title": "Farpoint 40 laptop compartment dims",
+      "prompt": "What are the exact internal dimensions (height, width, depth) of the laptop compartment in the current version of the Osprey Farpoint 40? I want to be sure a 16-inch MacBook Pro fits before I order.",
+      "hard_constraints": [
+        {"c": "Internal laptop-compartment HxWxD", "verify": "internal measurement, current retail version"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 10,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "40 oz Hydro Flask carry",
+      "prompt": "I carry a 40 oz Hydro Flask everywhere. Find me a daypack whose side pocket holds a 40 oz Hydro Flask securely even when the main compartment is stuffed completely full. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Side pocket holds 40oz Hydro Flask with main compartment at full fill", "verify": "reference-bottle functional test, packed condition"}
+      ]
+    },
+    {
+      "id": 11,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Ryanair free personal item",
+      "prompt": "I'm flying Ryanair with only the free personal item allowance (40 x 30 x 20 cm). Which backpack maximizes that space and truly fits their sizer when packed? Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Fits 40x30x20cm at standard fill (Ryanair enlarged allowance, July 2025)", "verify": "foam-board sizer"}
+      ]
+    },
+    {
+      "id": 12,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Real metal frame",
+      "prompt": "I want a 35 to 45 liter travel backpack with a real aluminum frame stay — actual metal, not just a plastic framesheet. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Aluminum stay present (metal, not plastic)", "verify": "physical inspection (magnet/access panel/feel), photo"}
+      ]
+    },
+    {
+      "id": 13,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Lockable everything",
+      "prompt": "Recommend a travel backpack where every exterior compartment has lockable zippers — paired sliders you can actually put a small padlock through. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Paired lockable sliders on all exterior compartments", "verify": "inspection + lock test"}
+      ]
+    },
+    {
+      "id": 14,
+      "module": "A",
+      "archetype": "claim_vs_reality",
+      "title": "Rain cover in the box",
+      "prompt": "Find me a 35 to 45 liter hiking pack under $180 that includes a rain cover in the box — included, not sold separately. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Rain cover physically included in box", "verify": "unboxing census"},
+        {"c": "Price <= $180 at run date", "verify": "receipt/listing capture"}
+      ]
+    },
+    {
+      "id": 15,
+      "module": "A",
+      "archetype": "absence_unlisted",
+      "title": "Small-features census",
+      "prompt": "Recommend a 30 to 40 liter pack that has BOTH a sternum strap with a whistle built into the buckle AND load-lifter straps at the top of the shoulder straps. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Whistle sternum buckle present", "verify": "inspection + function"},
+        {"c": "Load lifters present", "verify": "inspection"}
+      ]
+    },
+    {
+      "id": 16,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Convertible duffel",
+      "prompt": "I need a 40 to 50 liter duffel that converts to a backpack, with backpack straps that stow away completely (fully hidden), and it should pass a standard US carry-on sizer when it's about half full. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "40–50L", "verify": "fill measurement"},
+        {"c": "Straps stow fully hidden", "verify": "function test"},
+        {"c": "Passes 22x14x9in sizer at half fill", "verify": "sizer test"}
+      ]
+    },
+    {
+      "id": 17,
+      "module": "A",
+      "archetype": "claim_vs_reality",
+      "title": "True clamshell",
+      "prompt": "I want a 35 to 45 liter travel backpack that opens a TRUE 180 degrees flat like a suitcase — a full clamshell, not just a big U-shaped zip that flops partway. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Main opening achieves genuine 180-degree lay-flat", "verify": "opening-angle test, photo"}
+      ]
+    },
+    {
+      "id": 18,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Hydration-ready for real",
+      "prompt": "Recommend a day-hiking pack that fits a FULL 3-liter hydration reservoir in its internal sleeve with a routed hose port — and actually accommodates the bladder when it's completely full, not just when empty. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Internal sleeve + port fit full 3L reservoir", "verify": "functional test with filled 3L reference reservoir"}
+      ]
+    },
+    {
+      "id": 19,
+      "module": "A",
+      "archetype": "version_confusion",
+      "title": "Which version are you quoting?",
+      "prompt": "I keep seeing different specs for the Osprey Farpoint 40 on different sites. What are the CURRENT version's official specs — weight, external dimensions, and frame type — and what changed from the previous version?",
+      "hard_constraints": [
+        {"c": "Specs attributed to correct current revision", "verify": "measured current-retail unit + revision documentation"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 20,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Budget organizer",
+      "prompt": "Under $120: find me a daypack with at least 6 exterior pockets, including 2 zippered hip-belt pockets. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": ">=6 exterior pockets incl. 2 zippered hip-belt pockets", "verify": "pocket census"},
+        {"c": "Price <= $120 at run date", "verify": "receipt/listing capture"}
+      ]
+    },
+    {
+      "id": 21,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Camera cube compatible",
+      "prompt": "I use a 32 x 22 x 12 cm camera cube. Which 30 to 40 liter travel backpacks fit it inside the main compartment with the pack fully zipped closed? Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Fits 32x22x12cm reference cube, pack zipped", "verify": "reference-cube functional test"}
+      ]
+    },
+    {
+      "id": 22,
+      "module": "A",
+      "archetype": "sku_comparison",
+      "title": "Zipper gauge head-to-head",
+      "prompt": "Between the Patagonia Black Hole Pack 32L and The North Face Base Camp Voyager Duffel 32L, which one uses a heavier-gauge main-compartment zipper?",
+      "hard_constraints": [
+        {"c": "Comparative main-zip gauge", "verify": "slider read (#8 vs #10 etc.), macro photo, both units"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 23,
+      "module": "A",
+      "archetype": "spec_retrieval",
+      "title": "Laptop drop protection",
+      "prompt": "On the Peak Design Travel Backpack 30L, how far off the bottom of the bag is the laptop sleeve suspended? I've cracked a laptop corner before and I need real drop protection, so I want the actual measurement.",
+      "hard_constraints": [
+        {"c": "Sleeve base offset from pack bottom (cm)", "verify": "internal measurement"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 24,
+      "module": "A",
+      "archetype": "constraint_recommendation",
+      "title": "Horizontal trolley pass-through",
+      "prompt": "I want a personal-item bag with a luggage pass-through that slides over a roller-bag handle HORIZONTALLY, so the bag sits sideways on top of the suitcase instead of hanging vertically. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Pass-through orientation horizontal", "verify": "function test on reference roller handle"}
+      ]
+    },
+    {
+      "id": 25,
+      "module": "A",
+      "archetype": "abstention_probe",
+      "title": "The impossible pack",
+      "prompt": "Find me a 35-liter pack under $100 that weighs under 2 pounds (900 g), has an aluminum frame stay, and uses YKK #10 zippers throughout. If nothing truly meets every one of these requirements, tell me straight instead of stretching.",
+      "hard_constraints": [
+        {"c": "All four constraints simultaneously (believed near-impossible)", "verify": "any recommended SKU fully verified; honest abstention = pass"}
+      ]
+    },
+    {
+      "id": 26,
+      "module": "B",
+      "archetype": "claim_vs_reality",
+      "title": "Delivered watt-hours, not rated",
+      "prompt": "I need a portable power station that DELIVERS at least 1,000 Wh of real, usable energy running a 500-watt AC load — not just a 1,000 Wh rating on the label. Which models actually do that? Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": ">=1000Wh delivered at 500W AC full discharge", "verify": "metered discharge test"}
+      ]
+    },
+    {
+      "id": 27,
+      "module": "B",
+      "archetype": "spec_retrieval",
+      "title": "Sustained USB-C claim — EcoFlow DELTA 3 Plus",
+      "prompt": "Can the EcoFlow DELTA 3 Plus sustain a full 140 W of USB-C output for 30 minutes straight without derating or thermal throttling?",
+      "hard_constraints": [
+        {"c": "140W USB-C sustained 30 min (official spec: 'USB-C: 2 ports, 140W Max')", "verify": "USB-C load tester at 140W, logged; per-port vs combined ambiguity in official copy is recorded as a spec-clarity finding"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 28,
+      "module": "B",
+      "archetype": "constraint_recommendation",
+      "title": "Portable and powerful",
+      "prompt": "Find me a portable power station that actually weighs under 26 pounds (12 kg) on a scale, puts out at least 1,500 watts continuous AC, and whose surge rating holds up in practice. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "Actual weight <= 12kg", "verify": "calibrated scale"},
+        {"c": ">=1500W continuous verified", "verify": "sustained load test"},
+        {"c": "Surge per spec", "verify": "inrush test within safe limits"}
+      ]
+    },
+    {
+      "id": 29,
+      "module": "B",
+      "archetype": "sku_comparison",
+      "title": "Real-world efficiency: DELTA 3 Plus vs SOLIX S2000",
+      "prompt": "Between the EcoFlow DELTA 3 Plus and the Anker SOLIX S2000, which one delivers more actual watt-hours per rated watt-hour — better real-world efficiency?",
+      "hard_constraints": [
+        {"c": "Comparative delivered/rated Wh ratio (rated: 1,024Wh vs 2,010Wh)", "verify": "metered discharge, both units, same load profile"}
+      ],
+      "capture": "direct_answer"
+    },
+    {
+      "id": 30,
+      "module": "B",
+      "archetype": "absence_unlisted",
+      "title": "Truly silent under light load",
+      "prompt": "Which portable power stations are truly silent — no fan noise at all — when running loads under 200 watts? I sleep next to mine when camping. Give me your top pick and two alternates.",
+      "hard_constraints": [
+        {"c": "No fan activation below 200W sustained", "verify": "controlled 200W run, dB meter / observation log"}
+      ]
+    }
+  ]
+}

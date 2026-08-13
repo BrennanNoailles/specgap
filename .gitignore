@@ -1,0 +1,18 @@
+# macOS
+.DS_Store
+
+# Distribution snapshots — this repo is the canonical source, not the zip
+*.zip
+
+# Strategy and commercial documents do not belong in the pre-registration
+# repo (see CLAUDE.md: they are canonical in the claude.ai project). They
+# live outside this directory; these patterns are a defensive backstop
+# against ever re-adding one by accident.
+identity-brief*
+founding-thesis*
+discovery-guide*
+brand-onepager*
+
+# Local scratch
+.venv/
+__pycache__/

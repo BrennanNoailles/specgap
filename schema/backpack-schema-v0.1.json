@@ -1,0 +1,138 @@
+{
+  "schema": "specgap-backpack-record",
+  "version": "0.1",
+  "date": "2026-08-13",
+  "notes": "One record per SKU. Every field carries method; tolerances where meaningful. 'stated_*' fields are transcribed from brand materials for claimed-vs-measured comparison — never merged with measured fields. Fields may be added in v0.2+; never silently redefined.",
+  "field_groups": [
+    {
+      "group": "identity_provenance",
+      "fields": [
+        {"id": "brand", "type": "string", "method": "documentation"},
+        {"id": "model_official_name", "type": "string", "method": "brand PDP exact name"},
+        {"id": "colorway", "type": "string", "method": "documentation"},
+        {"id": "variant_or_generation", "type": "string", "method": "brand model code if published (e.g. FARPONT40F22)"},
+        {"id": "upc_gtin", "type": "string", "method": "box/tag scan"},
+        {"id": "date_codes_observed", "type": "string", "method": "interior tag photo + transcription"},
+        {"id": "purchase_source", "type": "string", "method": "receipt"},
+        {"id": "purchase_date", "type": "date", "method": "receipt"},
+        {"id": "purchase_price_usd", "type": "number", "method": "receipt"},
+        {"id": "unit_provenance", "type": "enum:retail|brand_submitted|borrowed", "method": "documentation; eval units MUST be retail"},
+        {"id": "protocol_version", "type": "string", "method": "constant per measurement session"},
+        {"id": "auditor", "type": "string", "method": "person who measured"},
+        {"id": "record_date", "type": "date", "method": "measurement date"}
+      ]
+    },
+    {
+      "group": "dimensions_volume",
+      "fields": [
+        {"id": "ext_height_cm_std_fill", "type": "number", "method": "tape, standard fill (defined in runbook), max point to max point", "tolerance": "±0.5 cm"},
+        {"id": "ext_width_cm_std_fill", "type": "number", "method": "tape, standard fill", "tolerance": "±0.5 cm"},
+        {"id": "ext_depth_cm_std_fill", "type": "number", "method": "tape, standard fill", "tolerance": "±0.5 cm"},
+        {"id": "ext_height_cm_empty", "type": "number", "method": "tape, empty, natural rest", "tolerance": "±1 cm"},
+        {"id": "measured_volume_l", "type": "number", "method": "ASTM F2153-style fill (spherical fill medium), main + all closable compartments", "tolerance": "±5%"},
+        {"id": "measured_main_compartment_l", "type": "number", "method": "fill method, main compartment only", "tolerance": "±5%"},
+        {"id": "stated_volume_l", "type": "number", "method": "brand PDP transcription (source URL + date logged)"},
+        {"id": "volume_deviation_pct", "type": "number", "method": "computed: (measured-stated)/stated"}
+      ]
+    },
+    {
+      "group": "weight",
+      "fields": [
+        {"id": "weight_total_g", "type": "number", "method": "calibrated scale, all included components attached", "tolerance": "±5 g"},
+        {"id": "weight_stripped_g", "type": "number", "method": "scale, removable components detached (list them in notes)", "tolerance": "±5 g"},
+        {"id": "stated_weight_g", "type": "number", "method": "brand PDP transcription"},
+        {"id": "weight_deviation_pct", "type": "number", "method": "computed vs stated, total configuration"}
+      ]
+    },
+    {
+      "group": "carry_system",
+      "fields": [
+        {"id": "torso_range_min_in", "type": "number", "method": "measured across full adjustment range", "tolerance": "±0.5 in"},
+        {"id": "torso_range_max_in", "type": "number", "method": "measured", "tolerance": "±0.5 in"},
+        {"id": "hipbelt_present", "type": "boolean", "method": "inspection"},
+        {"id": "hipbelt_padded", "type": "boolean", "method": "inspection: foam padding present, not webbing-only"},
+        {"id": "hipbelt_stowable", "type": "boolean", "method": "function test: fully concealable behind panel"},
+        {"id": "hipbelt_removable", "type": "boolean", "method": "function test, non-destructive"},
+        {"id": "hipbelt_pockets_n", "type": "integer", "method": "census"},
+        {"id": "sternum_strap_present", "type": "boolean", "method": "inspection"},
+        {"id": "sternum_whistle_buckle", "type": "boolean", "method": "inspection + function"},
+        {"id": "load_lifters_present", "type": "boolean", "method": "inspection"}
+      ]
+    },
+    {
+      "group": "compartments_laptop",
+      "fields": [
+        {"id": "compartment_count", "type": "integer", "method": "census: independently closable compartments"},
+        {"id": "main_opening_type", "type": "enum:clamshell_180|panel_partial|top_load|roll_top|other", "method": "opening-angle test"},
+        {"id": "main_opening_angle_deg", "type": "number", "method": "measured at full unforced open", "tolerance": "±10°"},
+        {"id": "laptop_sleeve_present", "type": "boolean", "method": "inspection: dedicated padded sleeve"},
+        {"id": "laptop_int_height_cm", "type": "number", "method": "internal measure, sleeve relaxed", "tolerance": "±0.3 cm"},
+        {"id": "laptop_int_width_cm", "type": "number", "method": "internal measure", "tolerance": "±0.3 cm"},
+        {"id": "laptop_int_depth_cm", "type": "number", "method": "internal measure", "tolerance": "±0.3 cm"},
+        {"id": "fits_mbp16", "type": "boolean", "method": "reference gauge 35.6×24.8×1.7 cm, zips fully"},
+        {"id": "laptop_suspension_offset_cm", "type": "number", "method": "sleeve base to pack base, measured", "tolerance": "±0.3 cm"}
+      ]
+    },
+    {
+      "group": "pockets",
+      "fields": [
+        {"id": "ext_pocket_count", "type": "integer", "method": "census: externally accessible pockets"},
+        {"id": "ext_pocket_census", "type": "json", "method": "per pocket: {location, closure, w_cm, h_cm, d_cm}"},
+        {"id": "bottle_pocket_count", "type": "integer", "method": "census"},
+        {"id": "fits_nalgene32_when_full", "type": "boolean", "method": "reference bottle, main compartment at standard full fill, bottle fully seated"},
+        {"id": "fits_hydroflask40_when_full", "type": "boolean", "method": "reference bottle, same condition"}
+      ]
+    },
+    {
+      "group": "hardware",
+      "fields": [
+        {"id": "main_zip_brand", "type": "string", "method": "slider/pull read + macro photo"},
+        {"id": "main_zip_gauge", "type": "string", "method": "slider marking (e.g. #8, #10) + macro photo"},
+        {"id": "zips_all_ext_brand_ykk", "type": "boolean", "method": "every exterior zip slider read"},
+        {"id": "zip_census", "type": "json", "method": "per zip: {location, brand, gauge, lockable}"},
+        {"id": "lockable_all_ext_compartments", "type": "boolean", "method": "paired-slider lock-aperture test with reference padlock"},
+        {"id": "buckle_brand", "type": "string", "method": "molding read (e.g. Duraflex, Woojin, YKK, unbranded)"},
+        {"id": "frame_type", "type": "enum:none|framesheet_plastic|stay_aluminum|stay_other|perimeter", "method": "inspection via access panel; magnet test where sealed"},
+        {"id": "frame_material_confirmed", "type": "boolean", "method": "true only if directly observed, not inferred"}
+      ]
+    },
+    {
+      "group": "materials",
+      "fields": [
+        {"id": "stated_body_fabric", "type": "string", "method": "brand PDP/spec-sheet transcription"},
+        {"id": "stated_denier", "type": "string", "method": "transcription"},
+        {"id": "observed_weave_coating", "type": "string", "method": "macro photo + descriptive observation; denier NOT home-verifiable — never state as measured"},
+        {"id": "lining_observed", "type": "string", "method": "observation"}
+      ]
+    },
+    {
+      "group": "inclusions_features",
+      "fields": [
+        {"id": "rain_cover_in_box", "type": "boolean", "method": "unboxing census"},
+        {"id": "hydration_sleeve_fits_3l_full", "type": "boolean", "method": "reference reservoir filled, sleeve + port function test"},
+        {"id": "hose_port_present", "type": "boolean", "method": "inspection"},
+        {"id": "trolley_passthrough_present", "type": "boolean", "method": "inspection"},
+        {"id": "trolley_passthrough_orientation", "type": "enum:horizontal|vertical|both|none", "method": "function test on reference roller handle"},
+        {"id": "compression_straps_n", "type": "integer", "method": "census"},
+        {"id": "exterior_logos_visible", "type": "boolean", "method": "full exterior inspection incl. embossing/tags"}
+      ]
+    },
+    {
+      "group": "airline_fit",
+      "fields": [
+        {"id": "fits_united_carryon_22x14x9_std_fill", "type": "boolean", "method": "foam-board sizer, standard fill, no forcing"},
+        {"id": "fits_underseat_17x10x9_std_fill", "type": "boolean", "method": "sizer"},
+        {"id": "fits_ryanair_40x30x20_std_fill", "type": "boolean", "method": "sizer (allowance current as of 2026-08; re-verify at run)"},
+        {"id": "fits_united_carryon_half_fill", "type": "boolean", "method": "sizer at defined half fill (duffel task)"}
+      ]
+    },
+    {
+      "group": "photography",
+      "fields": [
+        {"id": "photo_set_12_angles", "type": "boolean", "method": "fixed protocol: front/back/both sides/top/bottom/3-4 interior/harness/stuffed profile"},
+        {"id": "macro_hardware_set", "type": "boolean", "method": "every zip slider, buckle molding, frame access"},
+        {"id": "photo_manifest", "type": "json", "method": "filename → shot type"}
+      ]
+    }
+  ]
+}
