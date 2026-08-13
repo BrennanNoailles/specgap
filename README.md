@@ -11,7 +11,7 @@ One study, four outputs: the validation signal, the pitch asset (a headline erro
 ## Status (2026-08-13)
 
 - Task file **FROZEN at v1.0** — 30 tasks (25 backpacks/travel + 5 power stations), zero placeholders.
-- Freeze hash: `sha256:2b0378b438b72f43ecdf7761a9975c6d845f6cd5e5284e86c3f21a5cbe8ae2f1` — **awaiting public publication by Brennan** (git commit or tweet). See `FREEZE.md`.
+- Freeze hash: `sha256:2b0378b438b72f43ecdf7761a9975c6d845f6cd5e5284e86c3f21a5cbe8ae2f1` — **published 2026-08-13**. Pre-registration is closed: public commit `1810efa` plus a Bitcoin-anchored OpenTimestamps proof (`tasks/specgap_tasks_v1.json.ots`) that does not depend on this repository. Verification instructions in `FREEZE.md`. **No agent run may precede this timestamp.**
 - Module B units on hand: EcoFlow DELTA 3 Plus (1,024 Wh) and Anker SOLIX S2000 (2,010 Wh).
 - Freeze verification already caught real drift: Ryanair enlarged its free-bag allowance July 2025 (task 11 corrected); TNF official naming corrected (task 22). Both logged in the JSON `freeze_log` — use as pitch anecdotes.
 
@@ -19,7 +19,7 @@ One study, four outputs: the validation signal, the pitch asset (a headline erro
 
 | Step | What | Owner | When |
 |---|---|---|---|
-| 1 | Publish freeze hash publicly | Brennan | Today |
+| 1 | ✅ Publish freeze hash publicly — commit `1810efa` + OTS proof | Brennan | Done 2026-08-13 |
 | 2 | Run all agents: 30 tasks × 4 agents × 2 runs, fresh sessions, memory off, recorded (runbook hygiene checklist) | Brennan | Week 1 |
 | 3 | Dedupe recommendations; buy every top pick at retail (~30 packs, ~$4,050 gross) + $300 instrument kit | Brennan | End week 1 |
 | 4 | Measure every SKU to Backpack Schema v0.1 (`schema/`); data-entry workbook forthcoming | Brennan | Week 3 |

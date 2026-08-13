@@ -41,11 +41,21 @@ then commit the upgraded proof. This replaces the calendar attestations with a
 complete Bitcoin block-header path, at which point the timestamp is verifiable
 with no live server at all.
 
-### 2. Public GitHub push — REMAINING (Brennan)
+### 2. Public GitHub push — COMPLETE
 
-Pushing to a public repository gives a server-side, publicly observable record
-and makes the file readable by anyone wanting to re-run the hash themselves.
-Commands are in the repo setup notes. Optional third witness — tweet:
+Published 2026-08-13 to <https://github.com/BrennanNoailles/specgap>, initial
+commit `1810efa332a501f59c814949748fd926356e6cb6`. GitHub records the push
+server-side, and the file is readable by anyone wanting to re-run the hash.
+
+End-to-end check performed at publication (anyone can repeat it):
+
+```
+curl -sL -o t.json https://raw.githubusercontent.com/BrennanNoailles/specgap/main/tasks/specgap_tasks_v1.json
+shasum -a 256 t.json
+# → 2b0378b438b72f43ecdf7761a9975c6d845f6cd5e5284e86c3f21a5cbe8ae2f1
+```
+
+Optional third witness — tweet:
 
 > Pre-registering a study: 30 shopping tasks for AI agents, to be scored against physically measured products. Task file SHA-256: 2b0378b438b72f43ecdf7761a9975c6d845f6cd5e5284e86c3f21a5cbe8ae2f1. Tasks, methodology, and all transcripts publish with the results.
 
@@ -57,6 +67,19 @@ sha256sum tasks/specgap_tasks_v1.json
 ```
 
 If it doesn't match: the file was modified (even reformatting whitespace does this). Restore from the original; never re-freeze silently.
+
+`.gitattributes` marks the file `-text` so that no contributor's `core.autocrlf`
+setting can normalize its line endings on checkout. That rewrite would change
+the bytes, break this hash, and leave no visible trace in a diff.
+
+### One intentional discrepancy
+
+The frozen file's own `status` field reads *"FROZEN v1.0 — pending public hash
+publication by founder."* That sentence is now outdated and will never be
+corrected. It records the file's state at the instant it was frozen, which is
+precisely what a pre-registration is for; editing it to say "published" would
+change the bytes and destroy the hash it describes. The frozen artifact is a
+historical record, not a live document. This file tracks current status.
 
 ## Freeze log (what was verified/corrected at freeze — full detail in the JSON `freeze_log` field)
 

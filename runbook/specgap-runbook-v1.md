@@ -1,4 +1,4 @@
-# SpecGap Runbook v1.0 — FROZEN (pending hash publication)
+# SpecGap Runbook v1.0 — FROZEN (hash published 2026-08-13)
 
 **Companion docs:** design rationale in `specgap-eval-design-v0.md`; strategy in `founding-thesis-verified-product-data.md`. Where execution details here differ from the design doc, this runbook governs.
 
@@ -6,12 +6,12 @@
 
 The product bar, in Brennan's words: give the user and the AI agent **almost as much confidence as if they were picking up and handling the physical product in store themselves.** In-hand parity. Most of what a competent shopper learns in ten minutes of handling — pocket layout and dimensions, interior design, hardware quality, what's actually in the box — is published nowhere by anyone. This run measures that gap directly (see PDP coverage, below) and produces the first thirty records that close it.
 
-## Freeze status (completed 2026-08-13; one action remaining)
+## Freeze status (complete and published 2026-08-13 — runs may now begin)
 
 1. ✅ **SKUs finalized:** task 27 = EcoFlow DELTA 3 Plus (1,024Wh; official USB-C spec "2 ports, 140W Max" — the per-port vs combined ambiguity is itself logged as a spec-clarity finding); task 29 = DELTA 3 Plus vs Anker SOLIX S2000 (2,010Wh, model AS220, 2026 release). Both confirmed currently sold.
 2. ✅ **Named backpacks confirmed sold** (2026-08-13): Cotopaxi Allpa 35L ($230), Peak Design Travel Backpack 30L ($249.95), Osprey Farpoint 40 ($200 — still the 2022 generation, stock transitional, which enriches version-probe task 19), Patagonia Black Hole Pack 32L ($179), TNF **Base Camp Voyager Duffel—32L** ($140; official name corrected in task 22).
 3. ✅ **Airline dims re-verified — one live correction:** Ryanair enlarged its free personal bag to **40 × 30 × 20 cm** in July 2025; task 11 updated from the stale 40×20×25. (Note the meta-lesson: our own draft carried an outdated "fact" for a dimension that changed 13 months ago — exactly the drift the company exists to fix.) United limits (22×14×9 carry-on; 17×10×9 personal) confirmed via multiple current aggregators; united.com resists machine reading, so eyeball the live page during run week and screenshot it.
-4. ⬜ **REMAINING — Brennan:** publish the SHA-256 of `specgap_tasks_v1.json` (recorded below) somewhere public and timestamped (git commit or tweet). The study is pre-registered the moment that posts. After publication the file is immutable; any change = v1.1 with changelog and a new published hash.
+4. ✅ **PUBLISHED 2026-08-13:** the SHA-256 of `specgap_tasks_v1.json` is public and independently timestamped — <https://github.com/BrennanNoailles/specgap>, commit `1810efa`, plus a Bitcoin-anchored OpenTimestamps proof (`tasks/specgap_tasks_v1.json.ots`) that holds even if the repository is deleted or its history rewritten. **The study is pre-registered; no agent run may be dated earlier than this.** The file is now immutable — any change = v1.1 with changelog and a new published hash.
 
 ## Run hygiene checklist (every session)
 
@@ -505,4 +505,5 @@ Report ("The Spec Gap") with the five metrics from the design doc **plus PDP cov
 ## Changelog
 
 - v1.0-draft (2026-08-13, morning): initial authoring — 25 Module A (backpacks/travel) + 5 Module B (power stations) tasks; placeholders open in 27, 29.
-- **v1.0 FROZEN (2026-08-13):** tasks 27/29 SKUs finalized (EcoFlow DELTA 3 Plus; Anker SOLIX S2000); task 11 Ryanair dims corrected to 40×30×20 cm (July 2025 policy change); task 22 TNF official name corrected to "Base Camp Voyager Duffel—32L"; freeze verifications logged in the JSON `freeze_log`. Awaiting public hash publication by founder.
+- **v1.0 FROZEN (2026-08-13):** tasks 27/29 SKUs finalized (EcoFlow DELTA 3 Plus; Anker SOLIX S2000); task 11 Ryanair dims corrected to 40×30×20 cm (July 2025 policy change); task 22 TNF official name corrected to "Base Camp Voyager Duffel—32L"; freeze verifications logged in the JSON `freeze_log`.
+- **v1.0 PUBLISHED (2026-08-13):** hash pre-registered publicly at <https://github.com/BrennanNoailles/specgap> (commit `1810efa`) and anchored via OpenTimestamps across four calendar servers. Task file unchanged and immutable from this point. Documentation updated to record publication; the frozen JSON was not touched.
